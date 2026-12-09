@@ -1716,7 +1716,7 @@ const CoachDashboard = () => {
 
   const handleOpenAssignmentModal = (assignment, submission) => {
     setSelectedAssignment({ ...assignment, submission });
-    setGradeInput(submission?.grade || "");
+    setGradeInput(submission?.grade ?? "");
     setEditDueDate(
       toDateInputValue(assignment?.assignmentDueDate || assignment?.dueDate)
     );
@@ -1908,7 +1908,10 @@ const CoachDashboard = () => {
       return;
     }
 
-    const studentId = selectedAssignment.submission.studentId?._id;
+    const studentId =
+      selectedAssignment.submission.studentId?._id ||
+      selectedAssignment.submission.studentId ||
+      selectedAssignment.studentId;
     submitGrade(studentId);
   };
   // Fetch assigned courses from API
